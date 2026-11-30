@@ -20,7 +20,7 @@ On long projects Claude's replies often contain many questions, assumptions, pro
 - Questions and assumptions can show a default ("If unanswered: ...") that applies if you leave them blank.
 - **Unanswered items of any type come back** in the next table, marked "carried over", until you answer them or they stop being relevant.
 - One table per reply, at most 20 rows.
-- The skill runs only when you ask for it. It never switches itself on.
+- The table is opt-in. When a reply puts three or more questions or decisions to you, or a longer review is under way, Claude may offer to switch it on, but it starts only once you agree. While it is on, Claude suggests switching it off when there is little left to answer.
 
 Your replies come back to Claude in this form:
 
@@ -40,12 +40,12 @@ Not answered: P1, S1
 
 ## Usage
 
-- **Single chat:** say "use the reply table" (or "table mode") at any point.
+- **Single chat:** say "use the reply table" (or "table mode") at any point, or say yes when Claude offers it.
 - **Whole project:** add this line to the project instructions:
 
   > Use the reply-table skill whenever your response contains questions or statements I may want to comment on.
 
-To stop, tell Claude to stop using the reply table.
+To stop, tell Claude to stop using the reply table, or answer "Yes" when Claude suggests switching it off. If the project instructions switched it on, switching it off applies to the current chat only.
 
 ## Requirements and limitations
 

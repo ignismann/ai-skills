@@ -1,6 +1,6 @@
 ---
 name: reply-table
-description: Use when the user or project instructions call for a reply table. Shows all questions and comment-worthy statements in an inline interactive table with input fields and a send button.
+description: "Interactive inline table for questions and comment-worthy statements, with answer buttons, text fields and a send button. Use when the user or instructions ask for a reply table or table mode, and whenever a response would put three or more questions, assumptions or decisions to the user: then offer to switch it on. While on, suggest switching it off once it no longer helps."
 ---
 
 # Reply table
@@ -9,8 +9,30 @@ Puts everything in a response that needs the user's reaction into an interactive
 
 ## When to use
 
-- Only when required: the user asks for it in the chat (e.g. "reply table", "table mode", "use the reply-table skill"), or project or custom instructions say to use it. Never switch it on by own judgment.
-- Once required, apply it to every response in that chat or project that contains at least one table item (see below), until the user says to stop. Unanswered items carried over from an earlier table count too. A response with nothing to answer stays plain prose: no empty table.
+The table is opt-in: it is on only when the user switches it on or project or custom instructions require it. Your part is to notice when the table would help and when it no longer does, and to suggest the switch; the user decides. A table in the wrong place is friction, and one switched on unasked feels imposed, so suggest rather than act.
+
+### Switching it on
+
+- It is on when the user asks for it in the chat (e.g. "reply table", "table mode", "use the reply-table skill"), accepts an offer to switch it on, or project or custom instructions say to use it.
+- Offer it proactively when answering through a table would be easier than answering prose. Signs:
+  - the response puts three or more table items (see What goes into the table) to the user at once;
+  - the work is a multi-round clarification, review or decision process (e.g. scoping a project, reviewing a draft section by section, settling contract terms) where new items keep coming;
+  - earlier items were missed or only partly answered because they were scattered through prose.
+- Don't offer it for casual or emotional conversations, quick factual answers, or one or two simple questions.
+- To offer it, give the response as usual with its items in a numbered list, and close the list with one short question, e.g. "This round has several open points. Shall I switch to a reply table so you can answer them in one place?" Don't show a table in that response.
+- If the user accepts, show the table in your reply with all items still open, and keep it on from then. If they decline or don't respond to the offer, stay in prose and don't offer again in this chat unless the work changes character (e.g. a quick exchange turns into a long review).
+
+### While it is on
+
+- Apply it to every response in that chat or project that contains at least one table item, until the user switches it off. Unanswered items carried over from an earlier table count too. A response with nothing to answer stays plain prose: no empty table.
+- Keep judging whether the table still earns its place. Suggest switching it off when:
+  - the last two or three responses had no items or only a single simple one, and few more are expected (e.g. the work has moved from deciding to executing);
+  - the user keeps answering in plain text instead of through the table;
+  - the user signals that the table is in the way.
+- To suggest it, add a question item to the table ("Switch the reply table off for the rest of this chat?", options Yes / No, default "Stays on"). If the response has no other items, ask in one short line instead; don't build a table just for this question.
+- Until the user agrees, keep the table on. If they decline, don't suggest it again unless the signs persist for several more rounds or the work changes character.
+- If project or custom instructions switched the table on, the suggestion is to switch it off for this chat only; the user's answer in the chat prevails over the instructions for this chat.
+- When the table goes off, list any items still open once in prose, numbered, so nothing gets lost.
 
 ## What goes into the table
 
@@ -132,7 +154,7 @@ Not answered: P1, S1
 
 - Match each line to the item with that ID in the most recent table with that title.
 - The free-text comment always prevails over the selected button. "Reject" or "Modify" without text: ask in the next table what should change.
-- Unanswered items of any type (questions, assumptions, proposals, statements), blocking or not, go into the next table again (with `carried: true`) until they are answered or no longer relevant; if later input settles an item, drop it and say so in one line.
+- Unanswered items of any type (questions, assumptions, proposals, statements), blocking or not, go into the next table again (with `carried: true`) until they are answered or no longer relevant; if later input settles an item, drop it and say so in one line. The switch-off question is the exception: left unanswered, it lapses and the table stays on.
 - Meanwhile: a question's or assumption's stated default applies (say so in one line); proposals and statements without a default stand as written; do not proceed with work that a blocking question without a default holds up.
 - The user may also answer in plain text instead of the table; accept that.
 
